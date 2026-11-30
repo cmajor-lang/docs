@@ -5562,7 +5562,7 @@ has_toc: false
      <div class="specialisations"><span class="specialisation">
        <code><span class="keyword">processor</span> <span class="code_ident">std::voices::VoiceAllocator</span> (<span class="code_prim">int32</span><span class="code"> </span><span class="code_ident">numVoices</span>,<br>                                       <span class="code_prim">int32</span><span class="code"> </span><span class="code_ident">MPEMasterChannel</span><span class="code"> = </span><span class="code_literal">0</span>)</code></span>
      </div>
-     <div class="comment">A basic least-recently-used voice allocator. <br>If there&#39;s an inactive voice, then a new note will be assigned to it, otherwise it will steal the least-recently-used active voice. For more fancy note-stealing algorithms, you can use this as an example and add your own logic! <br></div>
+     <div class="comment">A basic least-recently-used voice allocator. <br>If there&#39;s an inactive voice, then a new note will be assigned to it, otherwise it will steal the least-recently-used active voice. For more fancy note-stealing algorithms, you can use this as an example and add your own logic! <br>Pitch bend, pressure and slide events are sent to all the voices playing on their channel, and the allocator remembers the latest value of each one per channel. Each new note is followed by a PitchBend, Pressure and Slide event with its channel&#39;s current values, so a voice that starts while (for example) the pitch wheel is held picks up the current bend, and a reused voice never keeps values from its previous note. <br></div>
      <div class="endpoints">
       <h2>Endpoints</h2>
       <ul>
@@ -5621,6 +5621,36 @@ has_toc: false
         </table>
        </div>
       </div>
+      <div class="struct" id="ChannelState"><span class="code">struct </span><span class="struct_name">ChannelState</span>
+       <div class="comment">The latest per-channel values, which get passed on to voices that start later</div>
+       <div class="struct_members">
+        <table class="struct_table">
+         <th>Type</th>
+         <th>Member</th>
+         <tr>
+          <td>
+           <div class="type"></div><span class="code_prim">float32</span>
+           <td>
+            <div class="struct_member_name">bendSemitones</div> </td>
+          </td>
+         </tr>
+         <tr>
+          <td>
+           <div class="type"></div><span class="code_prim">float32</span>
+           <td>
+            <div class="struct_member_name">pressure</div> </td>
+          </td>
+         </tr>
+         <tr>
+          <td>
+           <div class="type"></div><span class="code_prim">float32</span>
+           <td>
+            <div class="struct_member_name">slide</div> </td>
+          </td>
+         </tr>
+        </table>
+       </div>
+      </div>
      </div>
      <div class="variables">
       <h2>Variables</h2>
@@ -5628,6 +5658,7 @@ has_toc: false
        <th>Type</th>
        <th>Variable</th>
        <th>Constant</th>
+       <th>Comment</th>
        <div class="variable" id="voiceState">
         <tr>
          <td>
@@ -5635,6 +5666,23 @@ has_toc: false
           </div>
           <td>
            <div class="variable_name">voiceState</div>
+          </td>
+          <td>
+           <tr></tr>
+          </td>
+         </td>
+        </tr>
+       </div>
+       <div class="variable" id="channelState">
+        <tr>
+         <td>
+          <div class="variable_type"><span class="code_ident">ChannelState</span><span class="code">[</span><span class="code_literal">64</span><span class="code">]</span>
+          </div>
+          <td>
+           <div class="variable_name">channelState</div>
+          </td>
+          <td>
+           <tr></tr>
           </td>
          </td>
         </tr>
@@ -5651,6 +5699,11 @@ has_toc: false
            <div class="Constant"><span class="code_literal">0x70000000</span>
            </div>
           </td>
+          <td>
+           <tr>
+            <div class="comment">(assumes that channel IDs are &lt;64, like the sustain flags below)</div>
+           </tr>
+          </td>
          </td>
         </tr>
        </div>
@@ -5666,6 +5719,9 @@ has_toc: false
            <div class="Constant"><span class="code_literal">1</span>
            </div>
           </td>
+          <td>
+           <tr></tr>
+          </td>
          </td>
         </tr>
        </div>
@@ -5677,6 +5733,9 @@ has_toc: false
           <td>
            <div class="variable_name">mpeMasterSustainActive</div>
           </td>
+          <td>
+           <tr></tr>
+          </td>
          </td>
         </tr>
        </div>
@@ -5687,6 +5746,9 @@ has_toc: false
           </div>
           <td>
            <div class="variable_name">perChannelSustainActive</div>
+          </td>
+          <td>
+           <tr></tr>
           </td>
          </td>
         </tr>
