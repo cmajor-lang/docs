@@ -18,6 +18,7 @@ cmaj generate --target=webaudio --output=<location of this folder> <path to the 
 - `cmaj_Dynamic_EQ.js` - this is the Javascript wrapper class for the patch, encapsulating its
    DSP as webassembly, and providing an API that is used to both render the audio and
    control its properties.
+- `DynamicEQ.cmajorpatch` - the patch's manifest, for tools that need to find out its name and properties.
 - `cmaj_api` - this folder contains javascript helper modules and resources.
 
 To learn more about Cmajor, visit [cmajor.dev](cmajor.dev)
