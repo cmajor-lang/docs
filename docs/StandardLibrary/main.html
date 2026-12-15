@@ -474,7 +474,7 @@ has_toc: false
        <div class="variable" id="buffer">
         <tr>
          <td>
-          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">[</span><span class="code_ident">blockSize</span><span class="code">]</span>
+          <div class="variable_type"><span class="code_prim">float32</span><span class="code">[</span><span class="code_ident">blockSize</span><span class="code">]</span>
           </div>
           <td>
            <div class="variable_name">buffer</div>
@@ -522,7 +522,7 @@ has_toc: false
        <div class="variable" id="buffer2">
         <tr>
          <td>
-          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">[</span><span class="code_ident">blockSize</span><span class="code">]</span>
+          <div class="variable_type"><span class="code_prim">float32</span><span class="code">[</span><span class="code_ident">blockSize</span><span class="code">]</span>
           </div>
           <td>
            <div class="variable_name">buffer</div>
@@ -579,17 +579,53 @@ has_toc: false
        <th>Type</th>
        <th>Variable</th>
        <th>Constant</th>
-       <div class="variable" id="activeBlocks">
+       <th>Comment</th>
+       <div class="variable" id="halfSize">
         <tr>
          <td>
-          <div class="variable_type"><span class="code_prim">int32</span>
-          </div>
           <td>
-           <div class="variable_name">activeBlocks</div>
+           <div class="variable_name">halfSize</div>
           </td>
           <td>
-           <div class="Constant"><span class="code_literal">0</span>
+           <div class="Constant"><span class="code_ident">blockSize</span><span class="code"> / </span><span class="code_literal">2</span>
            </div>
+          </td>
+          <td>
+           <tr>
+            <div class="comment">Only bins 0 to blockSize/2 are used, as the spectra of real signals are conjugate-symmetric. All but the last of these are held in vectors of binsPerVector bins.</div>
+           </tr>
+          </td>
+         </td>
+        </tr>
+       </div>
+       <div class="variable" id="binsPerVector">
+        <tr>
+         <td>
+          <td>
+           <div class="variable_name">binsPerVector</div>
+          </td>
+          <td>
+           <div class="Constant"><span class="code">(</span><span class="code_ident">halfSize</span><span class="code"> &lt; </span><span class="code_literal">8</span><span class="code">)</span><span class="code"> ? </span><span class="code_ident">halfSize</span><span class="code"> : </span><span class="code_literal">8</span>
+           </div>
+          </td>
+          <td>
+           <tr></tr>
+          </td>
+         </td>
+        </tr>
+       </div>
+       <div class="variable" id="vectorsPerBlock">
+        <tr>
+         <td>
+          <td>
+           <div class="variable_name">vectorsPerBlock</div>
+          </td>
+          <td>
+           <div class="Constant"><span class="code_ident">halfSize</span><span class="code"> / </span><span class="code_ident">binsPerVector</span>
+           </div>
+          </td>
+          <td>
+           <tr></tr>
           </td>
          </td>
         </tr>
@@ -604,16 +640,40 @@ has_toc: false
            <div class="Constant"><span class="code">(</span><span class="code_literal">2</span><span class="code"> * </span><span class="code_ident">maxImpulseFrames</span><span class="code">)</span><span class="code"> / </span><span class="code_ident">blockSize</span>
            </div>
           </td>
+          <td>
+           <tr></tr>
+          </td>
+         </td>
+        </tr>
+       </div>
+       <div class="variable" id="activeBlocks">
+        <tr>
+         <td>
+          <div class="variable_type"><span class="code_prim">int32</span>
+          </div>
+          <td>
+           <div class="variable_name">activeBlocks</div>
+          </td>
+          <td>
+           <div class="Constant"><span class="code_literal">0</span>
+           </div>
+          </td>
+          <td>
+           <tr></tr>
+          </td>
          </td>
         </tr>
        </div>
        <div class="variable" id="impulseFFT">
         <tr>
          <td>
-          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">[</span><span class="code_ident">numBlocks</span><span class="code">, </span><span class="code_ident">blockSize</span><span class="code">]</span>
+          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">&lt;</span><span class="code_ident">binsPerVector</span><span class="code">&gt;</span><span class="code">[</span><span class="code_ident">numBlocks</span><span class="code">, </span><span class="code_ident">vectorsPerBlock</span><span class="code">]</span>
           </div>
           <td>
            <div class="variable_name">impulseFFT</div>
+          </td>
+          <td>
+           <tr></tr>
           </td>
          </td>
         </tr>
@@ -621,10 +681,41 @@ has_toc: false
        <div class="variable" id="blockData">
         <tr>
          <td>
-          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">[</span><span class="code_ident">numBlocks</span><span class="code">, </span><span class="code_ident">blockSize</span><span class="code">]</span>
+          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">&lt;</span><span class="code_ident">binsPerVector</span><span class="code">&gt;</span><span class="code">[</span><span class="code_ident">numBlocks</span><span class="code">, </span><span class="code_ident">vectorsPerBlock</span><span class="code">]</span>
           </div>
           <td>
            <div class="variable_name">blockData</div>
+          </td>
+          <td>
+           <tr></tr>
+          </td>
+         </td>
+        </tr>
+       </div>
+       <div class="variable" id="impulseNyquist">
+        <tr>
+         <td>
+          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">[</span><span class="code_ident">numBlocks</span><span class="code">]</span>
+          </div>
+          <td>
+           <div class="variable_name">impulseNyquist</div>
+          </td>
+          <td>
+           <tr></tr>
+          </td>
+         </td>
+        </tr>
+       </div>
+       <div class="variable" id="blockNyquist">
+        <tr>
+         <td>
+          <div class="variable_type"><span class="code_prim">complex32</span><span class="code">[</span><span class="code_ident">numBlocks</span><span class="code">]</span>
+          </div>
+          <td>
+           <div class="variable_name">blockNyquist</div>
+          </td>
+          <td>
+           <tr></tr>
           </td>
          </td>
         </tr>
@@ -636,6 +727,9 @@ has_toc: false
           </div>
           <td>
            <div class="variable_name">currentBlock</div>
+          </td>
+          <td>
+           <tr></tr>
           </td>
          </td>
         </tr>
@@ -2412,6 +2506,28 @@ has_toc: false
       <div class="comment">Performs an in-place inverse FFT on complex data.</div>
       <div class="function_decl">
        <code><span class="code_prim">void</span><span class="code"> </span><span class="code_ident">complexIFFT</span><span class="code">&lt;</span><span class="code_ident">ComplexArray</span><span class="code">&gt;</span><span class="code"> </span><span class="code">(</span><span class="code_ident">ComplexArray</span><span class="code">&amp;</span><span class="code"> </span><span class="code_ident">data</span><span class="code">)</span>
+       </code>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="namespace" id="internal" href="#internal">
+    <div class="namespaceTitle">
+     <h2><span class="keyword">namespace </span>std::frequency::internal</h2>
+    </div>
+    <div class="functions">
+     <h2>Functions</h2>
+     <div class="function" id="createTwiddleTable"><span class="function_name">createTwiddleTable</span>
+      <div class="comment">For each power-of-2 stage size s up to the size of the table, the elements [s/2, s) receive the twiddle factors exp (-2 pi i k / s)</div>
+      <div class="function_decl">
+       <code><span class="code_prim">void</span><span class="code"> </span><span class="code_ident">createTwiddleTable</span><span class="code">&lt;</span><span class="code_ident">TwiddleArray</span><span class="code">&gt;</span><span class="code"> </span><span class="code">(</span><span class="code_ident">TwiddleArray</span><span class="code">&amp;</span><span class="code"> </span><span class="code_ident">twiddles</span><span class="code">)</span>
+       </code>
+      </div>
+     </div>
+     <div class="function" id="fft"><span class="function_name">fft</span>
+      <div class="comment">Performs an in-place forward FFT using a table from createTwiddleTable() that&#39;s at least as large as the data</div>
+      <div class="function_decl">
+       <code><span class="code_prim">void</span><span class="code"> </span><span class="code_ident">fft</span><span class="code">&lt;</span><span class="code_ident">ComplexArray</span><span class="code">, </span><span class="code_ident">TwiddleArray</span><span class="code">&gt;</span><span class="code"> </span><span class="code">(</span><span class="code_ident">ComplexArray</span><span class="code">&amp;</span><span class="code"> </span><span class="code_ident">data</span><span class="code">, </span><span class="code_keyword">const </span><span class="code_ident">TwiddleArray</span><span class="code">&amp;</span><span class="code"> </span><span class="code_ident">twiddles</span><span class="code">)</span>
        </code>
       </div>
      </div>
