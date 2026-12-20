@@ -1,0 +1,15 @@
+{
+    "identifier": "dev.cmajor.examples.zitaReverb",
+    "name": "Zita Reverb",
+    "vendor": "Cmajor Software Ltd",
+    "description": "An implementation of the zita_rev1 reverb",
+    "version": "1.0",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": false,
+    "hasMidiInput": false,
+    "hasMidiOutput": false,
+    "hasAudioInput": true,
+    "hasAudioOutput": true,
+    "website": ""
+}

@@ -2,7 +2,7 @@
 layout: default
 title: Faust FM
 parent: Examples
-nav_order: 22
+nav_order: 18
 has_children: false
 has_toc: false
 ---
@@ -31,9 +31,10 @@ The source transformer is only available in asynchronous builds, which limits th
 
 The transformed source code is not readily visible, which means it can be difficult to integrate the components together.
 
-<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/FaustFM" target="_blank">Click here to view the source code.</a>
+<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/FaustFM" target="_blank">Click here to view the source code</a>, or <a href="../../../assets/example_patches/FaustFM/index.html" target="_blank">open the patch in its own window</a>.
 
-<iframe style="display: inline-block; width: 100%; height: 32rem; border:none; padding-top: 1rem;"
+<iframe style="display: inline-block; width: 100%; height: 36rem; border:none; padding-top: 1rem;"
+        allow="microphone; midi; clipboard-write"
         src="../../../assets/example_patches/FaustFM/index.html">
 </iframe>
 

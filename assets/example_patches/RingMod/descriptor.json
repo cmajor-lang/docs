@@ -1,0 +1,15 @@
+{
+    "identifier": "dev.cmajor.examples.RingMod",
+    "name": "Ring Mod Demo",
+    "vendor": "Cmajor Software Ltd",
+    "description": "Ring Mod speech effect",
+    "version": "1.0",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": true,
+    "hasMidiInput": false,
+    "hasMidiOutput": false,
+    "hasAudioInput": true,
+    "hasAudioOutput": true,
+    "website": ""
+}

@@ -54,7 +54,7 @@ export function createView (parameters, options)
     if (! window.customElements.get (customElementName))
         window.customElements.define (customElementName, PatchView);
 
-    return new PatchView (parameters, options);
+    return new (window.customElements.get (customElementName)) (parameters, options);
 }
 
 //==============================================================================
@@ -161,6 +161,11 @@ function getHTML()
 {
     return `
 <style>
+/* Stops touch-screen browsers flashing a highlight over whatever element handles a tap */
+:host {
+    -webkit-tap-highlight-color: transparent;
+}
+
 * {
     user-select: none;
     -webkit-user-select: none;

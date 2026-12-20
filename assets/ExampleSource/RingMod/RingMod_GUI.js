@@ -40,6 +40,12 @@ class DalekView extends HTMLElement
         this.querySelector ("#playSample2").onclick = () => { this.patchConnection.sendEventOrValue ("triggerSample", 1); };
     }
 
+    disconnectedCallback()
+    {
+        // When the view is closed, we must remove any listeners that we added
+        this.patchConnection.removeStatusListener (this.statusListener);
+    }
+
     getHTML()
     {
         return `
@@ -49,6 +55,10 @@ class DalekView extends HTMLElement
                 color: white;
                 display: block;
                 padding: 1rem;
+
+                /* Stops touch-screen browsers flashing a highlight over whatever element
+                   handles a tap */
+                -webkit-tap-highlight-color: transparent;
             }
 
             .ringmod-main * {
@@ -86,7 +96,6 @@ class DalekView extends HTMLElement
     }
 }
 
-window.customElements.define ("dalek-view", DalekView);
 
 /* This is the function that a host (the command line patch player, or a Cmajor plugin
    loader, or our VScode extension, etc) will call in order to create a view for your patch.
@@ -100,5 +109,10 @@ window.customElements.define ("dalek-view", DalekView);
 */
 export default function createPatchView (patchConnection)
 {
-    return new DalekView (patchConnection);
+    const customElementName = "dalek-view";
+
+    if (! window.customElements.get (customElementName))
+        window.customElements.define (customElementName, DalekView);
+
+    return new (window.customElements.get (customElementName)) (patchConnection);
 }

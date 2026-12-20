@@ -16,9 +16,10 @@ Cmajor port of [maximillian "replicant" example](https://github.com/micknoise/Ma
 Thanks to Mick Grierson (and Vangelis) for the original...
 
 
-<a href="https://github.com/olilarkin/cmajor_replicant" target="_blank">Click here to view the source code.</a>
+<a href="https://github.com/olilarkin/cmajor_replicant" target="_blank">Click here to view the source code</a>, or <a href="../../../assets/example_patches/Replicant/index.html" target="_blank">open the patch in its own window</a>.
 
-<iframe style="display: inline-block; width: 100%; height: 32rem; border:none; padding-top: 1rem;"
+<iframe style="display: inline-block; width: 100%; height: 36rem; border:none; padding-top: 1rem;"
+        allow="microphone; midi; clipboard-write"
         src="../../../assets/example_patches/Replicant/index.html">
 </iframe>
 

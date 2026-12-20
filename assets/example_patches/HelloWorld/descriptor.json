@@ -1,0 +1,15 @@
+{
+    "identifier": "dev.cmajor.examples.helloworld",
+    "name": "Hello World",
+    "vendor": "Cmajor Software Ltd",
+    "description": "The classic audio Hello World",
+    "version": "1.0",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": false,
+    "hasMidiInput": false,
+    "hasMidiOutput": false,
+    "hasAudioInput": false,
+    "hasAudioOutput": true,
+    "website": ""
+}

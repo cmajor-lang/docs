@@ -2,7 +2,7 @@
 layout: default
 title: Dynamic EQ
 parent: Examples
-nav_order: 18
+nav_order: 16
 has_children: false
 has_toc: false
 ---
@@ -90,9 +90,10 @@ cmaj test DynamicEQ.cmajtest
 ```
 
 
-<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/DynamicEQ" target="_blank">Click here to view the source code.</a>
+<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/DynamicEQ" target="_blank">Click here to view the source code</a>, or <a href="../../../assets/example_patches/DynamicEQ/index.html" target="_blank">open the patch in its own window</a>.
 
-<iframe style="display: inline-block; width: 100%; height: 32rem; border:none; padding-top: 1rem;"
+<iframe style="display: inline-block; width: 100%; height: 36rem; border:none; padding-top: 1rem;"
+        allow="microphone; midi; clipboard-write"
         src="../../../assets/example_patches/DynamicEQ/index.html">
 </iframe>
 

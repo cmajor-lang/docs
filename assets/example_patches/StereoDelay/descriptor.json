@@ -1,0 +1,15 @@
+{
+    "identifier": "dev.cmajor.examples.stereodelay",
+    "name": "Stereo Delay",
+    "vendor": "Cmajor Software Ltd",
+    "description": "A stereo delay effect with ping-pong mode, tempo sync, and analog-style damping",
+    "version": "1.0",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": false,
+    "hasMidiInput": false,
+    "hasMidiOutput": false,
+    "hasAudioInput": true,
+    "hasAudioOutput": true,
+    "website": ""
+}

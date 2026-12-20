@@ -1,0 +1,15 @@
+{
+    "identifier": "dev.cmajor.examples.freeverb",
+    "name": "Freeverb",
+    "vendor": "Cmajor Software Ltd",
+    "description": "Yet another re-implementation of the perennial Freeverb algorithm",
+    "version": "1.0",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": false,
+    "hasMidiInput": false,
+    "hasMidiOutput": false,
+    "hasAudioInput": true,
+    "hasAudioOutput": true,
+    "website": ""
+}

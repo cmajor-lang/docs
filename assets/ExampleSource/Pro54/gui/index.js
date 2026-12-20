@@ -22,7 +22,14 @@ import * as presets from "./presets/presetBank.js"
 export default function createPatchView (patchConnection)
 {
     defineKeyboardElement (patchConnection);
-    return new Pro54PatchView (patchConnection);
+
+    return new (window.customElements.get ("pro54-patch-view")) (patchConnection);
+}
+
+function registerCustomElement (name, element)
+{
+    if (! window.customElements.get (name))
+        window.customElements.define (name, element);
 }
 
 //==============================================================================
@@ -48,7 +55,7 @@ function defineKeyboardElement (patchConnection)
             getNoteLabel (note)     { return ""; }
         }
 
-        window.customElements.define ("pro54-keyboard", Pro54Keyboard);
+        registerCustomElement ("pro54-keyboard", Pro54Keyboard);
     }
 }
 
@@ -69,7 +76,7 @@ class Pro54Button extends HTMLElement
     connectedCallback()
     {
         this.addEventListener ('mousedown', this.buttonPress);
-        this.addEventListener ('touchstart', this.buttonPress);
+        this.addEventListener ('touchstart', this.buttonPress, {passive:false});
     }
 
     setPatchConnection (patchConnection)
@@ -189,6 +196,8 @@ class Pro54WheelElement extends Pro54ImageStrip
             // Reset the PB to 0.5 when drag ends
             this.onValueDragged (50);
         }
+
+        super.onEndDrag();
     }
 }
 
@@ -578,22 +587,22 @@ class Pro54PatchView extends HTMLElement
         for (let child of container.children)
             child.setPatchConnection?.(this.patchConnection);
 
-        this.patchConnection.addAllParameterListener (event =>
+        this.parameterListener = event =>
         {
             const element = this.shadowRoot.getElementById (event.endpointID);
-            element.setCurrentValue?.(event.value);
-        });
+            element?.setCurrentValue?.(event.value);
+        };
 
-        this.patchConnection.addEndpointListener ("midiIn", message =>
+        this.midiListener = message =>
         {
             this.keyboardElement?.handleExternalMIDI (message.message);
             this.modWheelElement?.handleExternalMIDI (message.message);
             this.pitchBendElement?.handleExternalMIDI (message.message);
             this.midiBlink?.handleExternalMIDI (message.message);
-        });
+        };
 
         this.shadowRoot.addEventListener ("contextmenu", (event) => event.preventDefault());
-        this.shadowRoot.addEventListener ('touchstart',  (event) => event.preventDefault());
+        this.shadowRoot.addEventListener ('touchstart',  (event) => event.preventDefault(), {passive:false});
 
         this.keyboardElement  = this.shadowRoot.getElementById ("Keyboard");
         this.modWheelElement  = this.shadowRoot.getElementById ("ModWheel");
@@ -613,6 +622,24 @@ class Pro54PatchView extends HTMLElement
         woodenPanel.onclick = () => this.showAboutBox();
 
         this.shadowRoot.getElementById ("FilterVersion").setBPFElement (this.shadowRoot.getElementById ("BPF"));
+    }
+
+    connectedCallback()
+    {
+        this.patchConnection.addAllParameterListener (this.parameterListener);
+        this.patchConnection.addEndpointListener ("midiIn", this.midiListener);
+
+        // (the controls asked for their values when they were given the connection, but if the
+        // view wasn't shown straight away, the answers may have come before this was listening)
+        for (let child of this.shadowRoot.getElementById ("main").children)
+            if (child.setPatchConnection && child.id)
+                this.patchConnection.requestParameterValue (child.id);
+    }
+
+    disconnectedCallback()
+    {
+        this.patchConnection.removeAllParameterListener (this.parameterListener);
+        this.patchConnection.removeEndpointListener ("midiIn", this.midiListener);
     }
 
     getScaleFactorLimits()
@@ -658,6 +685,9 @@ class Pro54PatchView extends HTMLElement
 :host {
   background-color: black;
   position: relative;
+
+  /* Stops touch-screen browsers flashing a highlight over whatever element handles a tap */
+  -webkit-tap-highlight-color: transparent;
 }
 
 #main {
@@ -985,17 +1015,17 @@ class Pro54PatchView extends HTMLElement
     }
 }
 
-window.customElements.define ("pro54-black-knob", Pro54BlackKnob);
-window.customElements.define ("pro54-metal-knob", Pro54MetalKnob);
-window.customElements.define ("pro54-black-button", Pro54BlackButton);
-window.customElements.define ("pro54-grey-button", Pro54GreyButton);
-window.customElements.define ("pro54-orange-button", Pro54OrangeButton);
-window.customElements.define ("pro54-voices", Pro54VoicesElement);
-window.customElements.define ("pro54-wheel", Pro54WheelElement);
-window.customElements.define ("pro54-filter", Pro54FilterElement);
-window.customElements.define ("pro54-midi-light", Pro54MIDIActivityLight);
-window.customElements.define ("pro54-program-digit", Pro54ProgramDigitElement);
-window.customElements.define ("pro54-program-bank", Pro54ProgramBank);
-window.customElements.define ("pro54-program-name", Pro54ProgramName);
-window.customElements.define ("pro54-patch-view", Pro54PatchView);
-window.customElements.define ("pro54-bpf", Pro54BPF);
+registerCustomElement ("pro54-black-knob", Pro54BlackKnob);
+registerCustomElement ("pro54-metal-knob", Pro54MetalKnob);
+registerCustomElement ("pro54-black-button", Pro54BlackButton);
+registerCustomElement ("pro54-grey-button", Pro54GreyButton);
+registerCustomElement ("pro54-orange-button", Pro54OrangeButton);
+registerCustomElement ("pro54-voices", Pro54VoicesElement);
+registerCustomElement ("pro54-wheel", Pro54WheelElement);
+registerCustomElement ("pro54-filter", Pro54FilterElement);
+registerCustomElement ("pro54-midi-light", Pro54MIDIActivityLight);
+registerCustomElement ("pro54-program-digit", Pro54ProgramDigitElement);
+registerCustomElement ("pro54-program-bank", Pro54ProgramBank);
+registerCustomElement ("pro54-program-name", Pro54ProgramName);
+registerCustomElement ("pro54-patch-view", Pro54PatchView);
+registerCustomElement ("pro54-bpf", Pro54BPF);

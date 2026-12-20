@@ -1,0 +1,15 @@
+{
+    "identifier": "com.audolon.compufart",
+    "name": "CompuFart",
+    "vendor": "Audolon",
+    "description": "CompuFart Fart Synthesizer",
+    "version": "0.1.01",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": true,
+    "hasMidiInput": true,
+    "hasMidiOutput": false,
+    "hasAudioInput": false,
+    "hasAudioOutput": true,
+    "website": ""
+}

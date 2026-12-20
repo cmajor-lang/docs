@@ -16,9 +16,10 @@ The DSP is a fairly direct port to Cmajor of an never-released internal C++ port
 The GUI was recreated in HTML/javascript using mostly salvaged low-res bitmaps for that authentically vintage feel..
 
 
-<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/Pro54" target="_blank">Click here to view the source code.</a>
+<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/Pro54" target="_blank">Click here to view the source code</a>, or <a href="../../../assets/example_patches/Pro54/index.html" target="_blank">open the patch in its own window</a>.
 
-<iframe style="display: inline-block; width: 100%; height: 32rem; border:none; padding-top: 1rem;"
+<iframe style="display: inline-block; width: 100%; height: 36rem; border:none; padding-top: 1rem;"
+        allow="microphone; midi; clipboard-write"
         src="../../../assets/example_patches/Pro54/index.html">
 </iframe>
 

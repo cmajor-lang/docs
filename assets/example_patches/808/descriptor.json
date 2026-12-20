@@ -1,0 +1,15 @@
+{
+    "identifier": "dev.cmajor.examples.808",
+    "name": "808",
+    "vendor": "Cmajor Software Ltd",
+    "description": "A classic-style drum machine with a 16-step sequencer and a 3D-rendered WebGL GUI",
+    "version": "1.0",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": true,
+    "hasMidiInput": true,
+    "hasMidiOutput": false,
+    "hasAudioInput": false,
+    "hasAudioOutput": true,
+    "website": ""
+}

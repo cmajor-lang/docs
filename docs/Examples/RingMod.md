@@ -34,9 +34,10 @@ This contains a block diagram and a branch equation we can use to model our exam
 We use a sine wave as the modulating signal (Vin) and audioIn from the user (Vc). Two distinct diode blocks are created, each utilising a phase invert signal that is combined with the distorted signal. Both diode blocks are then summed back together to complete the ring modulation effect.
 
 
-<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/RingMod" target="_blank">Click here to view the source code.</a>
+<a href="https://github.com/cmajor-lang/cmajor/tree/main/examples/patches/RingMod" target="_blank">Click here to view the source code</a>, or <a href="../../../assets/example_patches/RingMod/index.html" target="_blank">open the patch in its own window</a>.
 
-<iframe style="display: inline-block; width: 100%; height: 32rem; border:none; padding-top: 1rem;"
+<iframe style="display: inline-block; width: 100%; height: 36rem; border:none; padding-top: 1rem;"
+        allow="microphone; midi; clipboard-write"
         src="../../../assets/example_patches/RingMod/index.html">
 </iframe>
 

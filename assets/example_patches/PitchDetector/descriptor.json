@@ -1,0 +1,15 @@
+{
+    "identifier": "dev.cmajor.examples.pitchdetector",
+    "name": "Pitch Detector",
+    "vendor": "Cmajor Software Ltd",
+    "description": "A tuner-style pitch detector using the McLeod Pitch Method (MPM)",
+    "version": "1.0",
+    "apiVersion": "2.0.0", 
+    "keywords": [ "Cmajor" ],
+    "isInstrument": false,
+    "hasMidiInput": false,
+    "hasMidiOutput": false,
+    "hasAudioInput": true,
+    "hasAudioOutput": true,
+    "website": ""
+}
